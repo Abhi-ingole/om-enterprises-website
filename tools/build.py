@@ -62,8 +62,17 @@ def head(lang, title, desc, path, extra=''):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}images/hero-bg.jpg">
+<meta property="og:image" content="{SITE}images/og-image.jpg">
+<meta property="og:image:secure_url" content="{SITE}images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OM Enterprises: painting, waterproofing and building repair for housing societies in Mumbai since 2013">
+<meta property="og:locale" content="{'mr_IN' if lang == 'mr' else 'en_IN'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}images/og-image.jpg">
 <meta name="theme-color" content="#1c130b">
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -210,8 +219,8 @@ def home(lang):
     mr = lang == 'mr'
     T = {
         'en': dict(
-            title='OM Enterprises | Painting, Waterproofing &amp; Building Repair in Mumbai',
-            desc='OM Enterprises, Dahisar (E), Mumbai: building restoration, structural repair, waterproofing and painting contractors for housing societies since 2013. 100+ skilled painters. Free site inspection.',
+            title='OM Enterprises: Painting, Waterproofing &amp; Building Repair in Mumbai',
+            desc='Building restoration, waterproofing and painting for Mumbai housing societies since 2013. 100+ skilled painters. Free site inspection.',
             eyebrow='Painting &amp; civil contractors · Mumbai · Since 2013',
             h1='Restoring Mumbai’s buildings <em>since 2013.</em>',
             sub='Specialists in restoration, waterproofing, painting and civil solutions for housing societies and commercial buildings. Founded by Laxman A. Gharat.',
@@ -301,7 +310,7 @@ def home(lang):
     ld = {
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "OM Enterprises",
         "description": "Building restoration, structural repair, waterproofing, painting, flooring and plumbing contractors for housing societies and commercial buildings in Mumbai and Gujarat.",
-        "url": SITE, "logo": SITE + "images/logo.jpg", "image": SITE + "images/hero-bg.jpg", "foundingDate": "2013",
+        "url": SITE, "logo": SITE + "images/logo.jpg", "image": SITE + "images/og-image.jpg", "foundingDate": "2013",
         "founder": {"@type": "Person", "name": "Laxman A. Gharat"}, "telephone": ["+91-" + PHONE1, "+91-" + PHONE2], "email": EMAIL1,
         "address": {"@type": "PostalAddress", "streetAddress": "Flat No. 1211, Rehab Bldg No. 3, B wing, near Northern Heights, S V Road, Dahisar (E)", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "postalCode": "400068", "addressCountry": "IN"},
         "areaServed": ["Dahisar", "Borivali", "Kandivali", "Malad", "Mumbai", "Gujarat"], "openingHours": "Mo-Sa 09:00-18:00",
