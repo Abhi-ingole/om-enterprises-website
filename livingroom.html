@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Room Visualizer - Om Enterprises</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="nav-bar">
+    <a href="services.html" class="back-link">← Back to Rooms</a>
+</div>
+
+<div class="visualizer-wrapper">
+    <header class="viz-header">
+        <h1>3D Living Room Visualizer</h1>
+        <p>Select a surface to paint.</p>
+    </header>
+
+    <div class="viz-container">
+        <div class="viz-graphic-area">
+            <svg viewBox="0 0 800 600" id="room-svg" xmlns="http://www.w3.org/2000/svg">
+                <path id="wall-side" class="paintable" d="M0 0 L200 100 L200 500 L0 600 Z" fill="#dce0e6" data-name="Side Wall"/>
+                <rect id="wall-back" class="paintable" x="200" y="100" width="600" height="400" fill="#eef2f5" data-name="Back Wall"/>
+                <path id="floor" class="paintable" d="M0 600 L200 500 L800 500 L800 600 Z" fill="#f0e6d2" data-name="Floor"/>
+
+                <ellipse id="rug" class="paintable" cx="450" cy="540" rx="200" ry="40" fill="#f7dcb4" data-name="Rug" opacity="0.9"/>
+                <path id="lamp-shade" class="paintable" d="M225 380 L305 380 L295 330 L235 330 Z" fill="#ffe082" data-name="Lamp Shade"/>
+                <rect x="260" y="380" width="10" height="150" fill="#6d4c41"/> <path id="sofa-main" class="paintable" d="M250 420 L750 420 L750 520 L250 520 Z" fill="#5d8aa8" data-name="Sofa Main"/>
+                <rect id="sofa-back" class="paintable" x="250" y="380" width="500" height="40" fill="#4a7a9a" data-name="Sofa Back"/>
+            </svg>
+        </div>
+    <div class="controls-section">
+        <h3>Controls</h3>
+
+        <div class="control-row">
+            <span class="label">Selected</span>
+            <span id="selected-name" class="value-text">None</span>
+        </div>
+
+        <div class="control-row">
+            <span class="label">Colour</span>
+            <div class="color-wrapper">
+                <input type="color" id="color-picker" value="#5d8aa8">
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="btn-apply" class="btn btn-purple">Apply to Selected</button>
+            <button id="btn-reset" class="btn btn-red">Reset</button>
+        </div>
+
+        <div class="control-group">
+            <p class="group-label">Presets</p>
+            <div class="preset-row">
+                <button class="chip" onclick="applyPreset('serene')">Serene</button>
+                <button class="chip" onclick="applyPreset('vibrant')">Vibrant</button>
+                <button class="chip" onclick="applyPreset('earthy')">Earthy</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <p class="group-label">Quick colours</p>
+            <div class="quick-grid">
+                <button class="quick-btn" style="background:#5352ed; color:#fff" data-hex="#5352ed">Warm</button>
+                <button class="quick-btn" style="background:#ffffff; color:#333; border:1px solid #ddd" data-hex="#ffffff">White</button>
+                <button class="quick-btn" style="background:#dceeff; color:#333" data-hex="#dceeff">Pale Blue</button>
+                <button class="quick-btn" style="background:#2ed573; color:#fff" data-hex="#2ed573">Green</button>
+                <button class="quick-btn" style="background:#3742fa; color:#fff" data-hex="#3742fa">Blue</button>
+                <button class="quick-btn" style="background:#ff4757; color:#fff" data-hex="#ff4757">Rose</button>
+            </div>
+        </div>
+
+        <div class="button-row" style="margin-top: 25px;">
+            <button id="btn-export-svg" class="btn btn-purple">Export SVG</button>
+            <button id="btn-download-png" class="btn btn-purple">Download PNG</button>
+        </div>
+
+        <p class="footer-note">The side wall colour is automatically darkened slightly for shading.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

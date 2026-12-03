@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Bedroom Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="nav-bar">
+    <a href="services.html" class="back-link">← Back to Rooms</a>
+</div>
+
+<div class="app-container">
+    
+    <div class="visualizer-section">
+        <header class="viz-header">
+            <h1>Kids Bedroom Visualizer</h1>
+            <p>Create a playful and cozy space for your little ones.</p>
+        </header>
+
+        <div class="canvas-wrapper compact-view" id="capture-area">
+            
+            <svg viewBox="0 0 800 500" id="room-svg" xmlns="http://www.w3.org/2000/svg">
+                <rect id="wall-back" class="paintable" x="0" y="0" width="800" height="400" fill="#e1f5fe" data-name="Back Wall"/>
+                <path id="floor" class="paintable" d="M0 500 L0 400 L800 400 L800 500 Z" fill="#e0e0e0" data-name="Floor"/>
+
+                <rect x="500" y="100" width="200" height="140" fill="#b3e5fc" stroke="#fff" stroke-width="6"/>
+                <line x1="600" y1="100" x2="600" y2="240" stroke="#fff" stroke-width="4"/>
+                <line x1="500" y1="170" x2="700" y2="170" stroke="#fff" stroke-width="4"/>
+                <rect id="window-trim" class="paintable" x="490" y="90" width="220" height="160" fill="none" stroke="#81d4fa" stroke-width="5" data-name="Window Trim"/>
+
+                <rect id="crib-back" class="paintable" x="150" y="250" width="300" height="100" fill="#ffcc80" data-name="Crib Frame"/>
+                
+                <rect id="mattress" class="paintable" x="160" y="320" width="280" height="40" fill="#ffffff" data-name="Mattress"/>
+                
+                <rect id="crib-front" class="paintable" x="150" y="250" width="10" height="150" fill="#ffb74d" data-name="Crib Railing"/> <rect id="crib-front-r" class="paintable" x="440" y="250" width="10" height="150" fill="#ffb74d" data-name="Crib Railing"/> <rect x="150" y="350" width="300" height="10" fill="#ffb74d"/> <rect x="150" y="250" width="300" height="10" fill="#ffb74d"/> <line x1="180" y1="260" x2="180" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="210" y1="260" x2="210" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="240" y1="260" x2="240" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="270" y1="260" x2="270" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="300" y1="260" x2="300" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="330" y1="260" x2="330" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="360" y1="260" x2="360" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="390" y1="260" x2="390" y2="350" stroke="#ffb74d" stroke-width="5"/>
+                <line x1="420" y1="260" x2="420" y2="350" stroke="#ffb74d" stroke-width="5"/>
+
+                <path id="rug" class="paintable" d="M350 450 Q300 450 300 480 Q300 510 350 510 L650 510 Q700 510 700 480 Q700 450 650 450 Z" fill="#b2ebf2" data-name="Rug"/>
+                
+                <line x1="300" y1="0" x2="300" y2="150" stroke="#333" stroke-width="2"/>
+                <circle x="300" y="150" r="5" fill="#333"/>
+                <line x1="250" y1="180" x2="350" y2="180" stroke="#333" stroke-width="1"/>
+                <line x1="300" y1="150" x2="300" y2="180" stroke="#333" stroke-width="1"/>
+                <circle id="toy-1" class="paintable" cx="250" cy="180" r="15" fill="#ff8a65" data-name="Mobile Toy"/>
+                <circle id="toy-2" class="paintable" cx="350" cy="180" r="15" fill="#4db6ac" data-name="Mobile Toy"/>
+                <circle id="toy-3" class="paintable" cx="300" cy="210" r="15" fill="#ffd54f" data-name="Mobile Toy"/>
+                <line x1="300" y1="180" x2="300" y2="210" stroke="#333" stroke-width="1"/>
+
+                <rect x="80" y="80" width="120" height="150" fill="white" stroke="#e0e0e0" stroke-width="4"/>
+                <rect id="art-frame" class="paintable" x="90" y="90" width="100" height="130" fill="#f8bbd0" data-name="Wall Art"/>
+
+            </svg>
+        </div>
+    </div>
+
+    <div class="controls-section">
+        <h3>Controls</h3>
+
+        <div class="control-row">
+            <span class="label">Selected</span>
+            <span id="selected-name" class="value-text">None</span>
+        </div>
+
+        <div class="control-row">
+            <span class="label">Colour</span>
+            <div class="color-wrapper">
+                <input type="color" id="color-picker" value="#ffb74d">
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button id="btn-apply" class="btn btn-purple">Apply</button>
+            <button id="btn-reset" class="btn btn-red">Reset</button>
+        </div>
+
+        <div class="control-group">
+            <p class="group-label">Presets</p>
+            <div class="preset-row">
+                <button class="chip" onclick="applyKidsPreset('playful')">Playful</button>
+                <button class="chip" onclick="applyKidsPreset('pastel')">Pastel</button>
+                <button class="chip" onclick="applyKidsPreset('nature')">Nature</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <p class="group-label">Quick colours</p>
+            <div class="quick-grid">
+                <button class="quick-btn" style="background:#81d4fa; color:#fff" data-hex="#81d4fa">Sky</button>
+                <button class="quick-btn" style="background:#ffcc80; color:#fff" data-hex="#ffcc80">Orange</button>
+                <button class="quick-btn" style="background:#a5d6a7; color:#fff" data-hex="#a5d6a7">Mint</button>
+                <button class="quick-btn" style="background:#f48fb1; color:#fff" data-hex="#f48fb1">Pink</button>
+                <button class="quick-btn" style="background:#fff9c4; color:#333" data-hex="#fff9c4">Lemon</button>
+                <button class="quick-btn" style="background:#e1bee7; color:#fff" data-hex="#e1bee7">Lilac</button>
+            </div>
+        </div>
+
+        <div class="button-row" style="margin-top: 25px;">
+            <button id="btn-export-svg" class="btn btn-purple">Export SVG</button>
+            <button id="btn-download-png" class="btn btn-purple">Download PNG</button>
+        </div>
+        
+        <p class="footer-note">*Crib, toys, and walls are paintable.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    function applyKidsPreset(type) {
+        const presets = {
+            'playful': { 
+                'wall-back': '#e1f5fe', 'floor': '#eeeeee', 
+                'crib-back': '#ffcc80', 'crib-front': '#ffb74d', 'crib-front-r': '#ffb74d',
+                'rug': '#b2ebf2', 'toy-1': '#ff8a65', 'toy-2': '#4db6ac', 'toy-3': '#ffd54f'
+            },
+            'pastel': { 
+                'wall-back': '#fce4ec', 'floor': '#fff3e0', 
+                'crib-back': '#ffffff', 'crib-front': '#f8bbd0', 'crib-front-r': '#f8bbd0',
+                'rug': '#e1bee7', 'toy-1': '#f48fb1', 'toy-2': '#ce93d8', 'toy-3': '#b39ddb'
+            },
+            'nature': { 
+                'wall-back': '#f1f8e9', 'floor': '#dcedc8', 
+                'crib-back': '#a1887f', 'crib-front': '#8d6e63', 'crib-front-r': '#8d6e63',
+                'rug': '#c8e6c9', 'toy-1': '#aed581', 'toy-2': '#81c784', 'toy-3': '#66bb6a'
+            }
+        };
+
+        const set = presets[type];
+        if (set) {
+            // Apply colors
+            for (const [id, color] of Object.entries(set)) {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('fill', color);
+            }
+            // Manually sync the other parts of the crib if not explicitly in set
+            if(set['crib-front']) {
+                // Apply same color to all railing bars
+                const bars = document.querySelectorAll('line[stroke="#ffb74d"]');
+                bars.forEach(bar => bar.setAttribute('stroke', set['crib-front']));
+                // Apply to frame bars
+                const frames = document.querySelectorAll('rect[fill="#ffb74d"]');
+                frames.forEach(f => f.setAttribute('fill', set['crib-front']));
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
