@@ -452,3 +452,6 @@ p{margin:0 0 1em}
 .foot-base>span:last-child{font-weight:500}
 .foot-base>span:last-child a{font-weight:700;letter-spacing:.01em}
 @media (max-width:600px){.foot-base{flex-direction:column;align-items:flex-start;gap:6px}.foot{padding-bottom:130px}}
+/* credit sits with the copyright on the left, away from the floating buttons on the right */
+.foot-base{justify-content:flex-start;gap:8px 32px;padding-right:260px}
+@media (max-width:600px){.foot-base{padding-right:80px}}
