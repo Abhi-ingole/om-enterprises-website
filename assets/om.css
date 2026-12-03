@@ -442,3 +442,7 @@ p{margin:0 0 1em}
   .st-main{top:72px}
 }
 @media (min-width:1001px){.st-rooms{flex-wrap:wrap;overflow:visible}}
+
+/* keep WhatsApp/call above the "Powered by Netlify" badge (bottom-right, ~56px tall) */
+.float{bottom:86px}
+@media (max-width:600px){.float{bottom:80px;right:14px}}
