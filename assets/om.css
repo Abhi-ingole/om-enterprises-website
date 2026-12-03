@@ -446,3 +446,9 @@ p{margin:0 0 1em}
 /* keep WhatsApp/call above the "Powered by Netlify" badge (bottom-right, ~56px tall) */
 .float{bottom:86px}
 @media (max-width:600px){.float{bottom:80px;right:14px}}
+
+/* footer credit stays clear of the "Powered by Netlify" badge */
+.foot{padding-bottom:110px}
+.foot-base>span:last-child{font-weight:500}
+.foot-base>span:last-child a{font-weight:700;letter-spacing:.01em}
+@media (max-width:600px){.foot-base{flex-direction:column;align-items:flex-start;gap:6px}.foot{padding-bottom:130px}}
