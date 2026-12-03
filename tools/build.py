@@ -3,7 +3,9 @@
 Run from the site folder:  python3 tools/build.py
 Edit the text here, run it, and every page gets the same header and footer.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rooms import ROOMS, VB
 from urllib.parse import quote
 from PIL import Image
 
@@ -73,8 +75,8 @@ def head(lang, title, desc, path, extra=''):
 
 
 NAV = {
-    'en': [('index.html', 'Home'), ('about.html', 'About'), ('services.html', 'Services'), ('projects.html', 'Projects'), ('contact.html', 'Contact')],
-    'mr': [('mr.html', 'मुख्यपृष्ठ'), ('about.html', 'आमच्याबद्दल'), ('services.html', 'सेवा'), ('projects.html', 'प्रोजेक्ट्स'), ('contact.html', 'संपर्क')],
+    'en': [('index.html', 'Home'), ('about.html', 'About'), ('services.html', 'Services'), ('projects.html', 'Projects'), ('colour-studio.html', 'Colour studio'), ('contact.html', 'Contact')],
+    'mr': [('mr.html', 'मुख्यपृष्ठ'), ('about.html', 'आमच्याबद्दल'), ('services.html', 'सेवा'), ('projects.html', 'प्रोजेक्ट्स'), ('colour-studio.html', 'रंग स्टुडिओ'), ('contact.html', 'संपर्क')],
 }
 
 
@@ -444,12 +446,12 @@ def about():
 
 
 ROOM_ICONS = {
-    'livingroom.html': ('Living room', '<path d="M3 11V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3M2 11h20v6H2zM5 17v2M19 17v2"/>'),
-    'dining-room.html': ('Dining room', '<path d="M3 10h18M5 10v9M19 10v9M8 6h8M12 6V3"/>'),
-    'kitchen.html': ('Kitchen', '<path d="M4 3h16v18H4zM4 10h16M9 6h2M9 14v3"/>'),
-    'bedroom.html': ('Master bedroom', '<path d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3H10v3M6 11h2"/>'),
-    'kids-room.html': ('Kids bedroom', '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/>'),
-    'guest-room.html': ('Guest bedroom', '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-6h6v6M9 8h.01M15 8h.01"/>'),
+    'colour-studio.html#living': ('Living room', '<path d="M3 11V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3M2 11h20v6H2zM5 17v2M19 17v2"/>'),
+    'colour-studio.html#dining': ('Dining room', '<path d="M3 10h18M5 10v9M19 10v9M8 6h8M12 6V3"/>'),
+    'colour-studio.html#kitchen': ('Kitchen', '<path d="M4 3h16v18H4zM4 10h16M9 6h2M9 14v3"/>'),
+    'colour-studio.html#bedroom': ('Master bedroom', '<path d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3H10v3M6 11h2"/>'),
+    'colour-studio.html#kids': ('Kids bedroom', '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/>'),
+    'colour-studio.html#guest': ('Guest bedroom', '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-6h6v6M9 8h.01M15 8h.01"/>'),
 }
 
 
@@ -480,7 +482,7 @@ def services():
 </div></section>
 
 <section class="band cream" id="colour"><div class="wrap">
-  <div class="head"><div data-rv><div class="kicker">Colour studio</div><h2>Try colours on a room before we paint.</h2><p class="lead">Pick a room, tap a wall or a piece of furniture, and try shades.</p></div></div>
+  <div class="head"><div data-rv><div class="kicker">Colour studio</div><h2>Try colours on a room before we paint.</h2><p class="lead">Pick a room, tap a wall or a piece of furniture, and try shades.</p></div><a class="btn btn-primary" href="colour-studio.html" data-rv>Open the Colour Studio {ARROW}</a></div>
   <div class="rooms rv-auto">{rooms}</div>
 </div></section>
 
@@ -548,9 +550,81 @@ def contact():
     return out
 
 
+SHADES = [
+    ('Warm', 'उबदार', [('Ivory Cream', '#F5EBDD'), ('Sandstone', '#E8D3B5'), ('Peach Blush', '#F2C4B0'), ('Apricot Glow', '#F4C095'), ('Saffron', '#E9A23B'), ('Mustard', '#D4A537'), ('Terracotta', '#C8643B'), ('Burnt Orange', '#B9531F')]),
+    ('Cool', 'थंड', [('Mist Blue', '#CFE0E8'), ('Sea Breeze', '#8FB8C9'), ('Mint', '#CDE6D3'), ('Sage', '#A8B89A'), ('Lavender', '#C9C2DE'), ('Teal', '#2F7F86'), ('Slate Blue', '#5B708A'), ('Navy', '#24364F')]),
+    ('Neutral', 'न्यूट्रल', [('Pure White', '#FAFAF7'), ('Linen', '#EFE9E0'), ('Pebble Grey', '#CFCAC2'), ('Mushroom', '#BDB0A2'), ('Warm Grey', '#A79F95'), ('Taupe', '#8C7B6B'), ('Charcoal', '#3D3B39'), ('Off Black', '#222222')]),
+    ('Wood &amp; accents', 'लाकूड आणि ॲक्सेंट', [('Oak', '#C49A6C'), ('Teak', '#8A5A3B'), ('Walnut', '#5C3D2E'), ('Rose', '#D98A8F'), ('Plum', '#6E3B5C'), ('Emerald', '#2E7D5B'), ('Royal Blue', '#2F4FA0'), ('Antique Gold', '#C9A24D')]),
+]
+PRESETS = {
+    'warm': dict(n='Warm Mumbai', mr='उबदार मुंबई', back='#F2C4B0', side='#F5EBDD', ceiling='#FAFAF7', floor='#C49A6C', accents=['#C8643B', '#E9A23B', '#8A5A3B', '#F5EBDD']),
+    'coastal': dict(n='Coastal', mr='समुद्रकिनारा', back='#8FB8C9', side='#EFE9E0', ceiling='#FAFAF7', floor='#D6C7B4', accents=['#24364F', '#FAFAF7', '#2F7F86', '#CDE6D3']),
+    'earthy': dict(n='Earthy', mr='मातीचे रंग', back='#A8B89A', side='#E8D3B5', ceiling='#F5EBDD', floor='#8A5A3B', accents=['#B9531F', '#5C3D2E', '#D4A537', '#EFE9E0']),
+    'classic': dict(n='Classic white', mr='क्लासिक पांढरा', back='#FAFAF7', side='#EFE9E0', ceiling='#FFFFFF', floor='#BDB0A2', accents=['#3D3B39', '#CFCAC2', '#8C7B6B', '#FAFAF7']),
+    'bold': dict(n='Bold feature wall', mr='ठळक फीचर वॉल', back='#24364F', side='#EFE9E0', ceiling='#FAFAF7', floor='#C49A6C', accents=['#C9A24D', '#FAFAF7', '#6E3B5C', '#E9A23B']),
+}
+ROOM_SVG_ICON = {
+    'living': '<path d="M3 11V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3M2 11h20v6H2zM5 17v2M19 17v2"/>',
+    'dining': '<path d="M3 10h18M5 10v9M19 10v9M8 6h8M12 6V3"/>',
+    'kitchen': '<path d="M4 3h16v18H4zM4 10h16M9 6h2M9 14v3"/>',
+    'bedroom': '<path d="M3 18V7M3 13h18v5M21 18v-5a3 3 0 0 0-3-3H10v3M6 11h2"/>',
+    'kids': '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/>',
+    'guest': '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 21v-6h6v6M9 8h.01M15 8h.01"/>',
+}
+
+
+def colour_studio():
+    out = head('en', 'Colour Studio | Try paint colours on a room | OM Enterprises', 'Try paint colours on six rooms before OM Enterprises paints your home: walls, ceiling, floor and furniture, with named shades and ready colour schemes. Send your choice on WhatsApp.', 'colour-studio.html')
+    out += header('en', 'colour-studio.html', light=True)
+    tabs = ''.join(f'<button type="button" role="tab" data-room="{rid}" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ROOM_SVG_ICON[rid]}</svg>{en}</button>' for rid, en, _, _ in ROOMS)
+    tpls = ''.join(f'<template id="room-{rid}"><svg viewBox="{VB}" role="img" aria-label="{en} colour preview">{fn()}</svg></template>' for rid, en, _, fn in ROOMS)
+    groups = ''.join('<div class="sw-group"><p>%s</p><div class="sw-row">%s</div></div>' % (g, ''.join(f'<button type="button" class="sw" data-c="{c}" data-name="{n}" style="background:{c}" title="{n}" aria-label="{n}" aria-pressed="false"></button>' for n, c in L)) for g, _, L in SHADES)
+    presets = ''.join(f'<button type="button" data-preset="{k}"><span>{"".join(f"<i style=background:{c}></i>" for c in [v["back"], v["floor"]] + v["accents"][:2])}</span>{v["n"]}</button>' for k, v in PRESETS.items())
+    out += f'''
+<section class="band cream" style="padding-top:120px"><div class="wrap">
+  <div class="head" style="margin-bottom:28px"><div data-rv><div class="kicker">Colour studio</div><h1 style="font-size:clamp(34px,5vw,60px);font-weight:700">Try colours on a room before we paint.</h1><p class="lead">Pick a room, tap a wall or a piece of furniture, then tap a shade. Like what you see? Send it to us on WhatsApp.</p></div></div>
+  <div class="studio" id="studio">
+    <div class="st-main">
+      <div class="st-rooms" role="tablist" aria-label="Rooms">{tabs}</div>
+      <div class="st-canvas" aria-live="polite"></div>
+      <div class="st-hint"><span>Tip: tap any surface in the room to select it.</span><span>Undo: Ctrl + Z</span></div>
+    </div>
+    <div class="st-panel">
+      <div><h3>1. Choose a surface</h3><div class="st-surfaces" role="group" aria-label="Surfaces"></div></div>
+      <div class="st-now"><div><small style="color:var(--muted)">Painting now</small><br><b class="st-sel"></b></div><label>Any colour<input type="color" id="st-custom" value="#ffffff" aria-label="Pick any colour"></label></div>
+      <div><h3>2. Tap a shade</h3>{groups}</div>
+      <div><h3>Ready colour schemes</h3><div class="st-presets">{presets}</div></div>
+      <div class="st-actions">
+        <button type="button" class="btn btn-ghost" data-act="undo">↶ Undo</button>
+        <button type="button" class="btn btn-ghost" data-act="reset">Reset room</button>
+        <button type="button" class="btn btn-primary" data-act="png">Download image</button>
+        <button type="button" class="btn btn-wa" data-act="wa">{WA_SVG}Send on WhatsApp</button>
+      </div>
+      <p class="st-note">Colours on screen are close to, but not the same as, real paint. We help you choose the final shade on site with brand shade cards.</p>
+    </div>
+  </div>
+  {tpls}
+  <script type="application/json" id="st-presets">{json.dumps(PRESETS)}</script>
+</div></section>
+'''
+    out += visit_form('en') + footer('en').replace('<script src="assets/om.js" defer></script>', '<script src="assets/om.js" defer></script>\n<script src="assets/studio.js" defer></script>')
+    return out
+
+
+OLD_ROOMS = {'livingroom.html': 'living', 'dining-room.html': 'dining', 'kitchen.html': 'kitchen', 'bedroom.html': 'bedroom', 'kids-room.html': 'kids', 'guest-room.html': 'guest'}
+
+
+def redirect(target):
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Colour Studio | OM Enterprises</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{target}"><meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}")</script></head><body><p>Moved to the <a href="{target}">Colour Studio</a>.</p></body></html>
+'''
+
+
 if __name__ == '__main__':
     pages = {'index.html': home('en'), 'mr.html': home('mr'), 'about.html': about(), 'services.html': services(),
-             'projects.html': projects(), 'contact.html': contact()}
+             'projects.html': projects(), 'contact.html': contact(), 'colour-studio.html': colour_studio()}
+    pages.update({f: redirect('colour-studio.html#' + r) for f, r in OLD_ROOMS.items()})
     for name, html in pages.items():
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as fh:
             fh.write(html)
