@@ -43,7 +43,7 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 def head(lang, title, desc, path, extra=''):
     alt = ''
-    if path in ('', 'mr.html'):
+    if False:
         alt = (f'<link rel="alternate" hreflang="en" href="{SITE}">\n'
                f'<link rel="alternate" hreflang="mr" href="{SITE}mr.html">\n')
     fonts = 'family=Sora:wght@500;600;700&family=Inter:wght@400;500;600'
@@ -91,7 +91,7 @@ NAV = {
 
 def header(lang, current, light=False):
     links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV[lang])
-    other = '<a class="lang" href="index.html" lang="en">English</a>' if lang == 'mr' else '<a class="lang" href="mr.html" lang="mr">मराठी</a>'
+    other = ''
     cta = 'मोफत इन्स्पेक्शन' if lang == 'mr' else 'Free inspection'
     home = 'mr.html' if lang == 'mr' else 'index.html'
     body_cls = ' class="page-light"' if light else ''
@@ -623,15 +623,15 @@ def colour_studio():
 OLD_ROOMS = {'livingroom.html': 'living', 'dining-room.html': 'dining', 'kitchen.html': 'kitchen', 'bedroom.html': 'bedroom', 'kids-room.html': 'kids', 'guest-room.html': 'guest'}
 
 
-def redirect(target):
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Colour Studio | OM Enterprises</title>
+def redirect(target, title='Colour Studio | OM Enterprises', name='Colour Studio'):
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{target}"><meta http-equiv="refresh" content="0; url={target}">
-<script>location.replace("{target}")</script></head><body><p>Moved to the <a href="{target}">Colour Studio</a>.</p></body></html>
+<script>location.replace("{target}")</script></head><body><p>Moved to <a href="{target}">{name}</a>.</p></body></html>
 '''
 
 
 if __name__ == '__main__':
-    pages = {'index.html': home('en'), 'mr.html': home('mr'), 'about.html': about(), 'services.html': services(),
+    pages = {'index.html': home('en'), 'mr.html': redirect('index.html', 'OM Enterprises', 'the OM Enterprises home page'), 'about.html': about(), 'services.html': services(),
              'projects.html': projects(), 'contact.html': contact(), 'colour-studio.html': colour_studio()}
     pages.update({f: redirect('colour-studio.html#' + r) for f, r in OLD_ROOMS.items()})
     for name, html in pages.items():
