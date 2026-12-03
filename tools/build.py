@@ -10,7 +10,7 @@ from urllib.parse import quote
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://omenterpris.netlify.app/'
+SITE = 'https://omenterprisesi.netlify.app/'
 PHONE1, PHONE2 = '9594105903', '8779240990'
 EMAIL1, EMAIL2 = 'omenterprises8779@gmail.com', 'laxmangharat7@gmail.com'
 ADDRESS = 'Flat No. 1211, Rehab Bldg No. 3, B wing, near Northern Heights, S V Road, Dahisar (E), Mumbai 400068'
